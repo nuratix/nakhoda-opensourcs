@@ -1,0 +1,11 @@
+.local/
+.env
+.env.*
+*.pem
+*.key
+*.log
+__pycache__/
+*.pyc
+edge/target/
+control/nakhoda-control
+edge/nakhoda-edge

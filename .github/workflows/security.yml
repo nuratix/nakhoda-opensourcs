@@ -1,0 +1,71 @@
+name: Nakhoda security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  go-security:
+    name: Go security checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GOTOOLCHAIN: local
+    defaults:
+      run:
+        working-directory: control
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: "1.27.4"
+          cache: false
+      - run: go mod verify
+      - run: go test -mod=readonly ./...
+      - run: go vet -mod=readonly ./...
+      - name: Install pinned govulncheck
+        run: GOBIN="$RUNNER_TEMP/nakhoda-tools" go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+      - name: Scan Go code and dependencies
+        run: >-
+          "$RUNNER_TEMP/nakhoda-tools/govulncheck" ./...
+
+  rust-security:
+    name: Rust security checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    defaults:
+      run:
+        working-directory: edge
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - name: Install pinned cargo-audit
+        run: cargo install cargo-audit --version '=0.23.0' --locked
+      - name: Scan the committed Rust lockfile
+        run: cargo audit --file Cargo.lock
+      - run: cargo test --locked
+
+  worker-checks:
+    name: Worker routing tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: node --input-type=module --check < cloudflare/nakhoda-edge-worker.js
+      - run: node --test cloudflare/nakhoda-edge-worker.test.mjs
