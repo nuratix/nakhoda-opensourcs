@@ -1,38 +1,72 @@
 # Nakhoda
 
-Nakhoda is a self-hosted **multi-region reverse proxy and routing control
-plane**. It sends requests to healthy regions based on current load and
-distance, and can fail over safe reads when a region is unavailable.
+**A self-hosted, health-aware regional reverse proxy by Nuratix.**
 
-- **Cloudflare Worker:** public entry point, short-lived routing snapshots,
-  explicit destination allowlist, and failover for bodyless GET, HEAD, and
-  OPTIONS. It does not retry writes.
-- **Rust edge:** regional HTTP, SSE, and WebSocket forwarding with request,
-  connection, and stream limits.
-- **Go control plane:** authenticated per-node heartbeats, upstream health
-  probes, and separate operator and Worker credentials.
+Nakhoda gives an application one public entry point and a pool of regional
+backends. A Cloudflare Worker routes requests using a short-lived view of
+healthy regions. A Go controller tracks regional edges, and each Rust edge
+forwards traffic to its configured application upstream.
 
-Nakhoda uses Cloudflare as the ingress layer; it does not replace Cloudflare,
-provide a managed global network, or automatically deploy PoPs.
+**Status: v0.1.0 Technical Preview.** The single-edge local demo works. This is
+not a production-readiness claim or a guarantee of multi-region failover.
+Treat critical traffic as out of scope until you validate your own staging
+deployment and rollback.
 
-## Status
+## How it works
 
-**Technical preview.** Test on staging before putting critical traffic on it.
-The controller is designed for one active instance; bans and replay tracking
-are in memory. No production topology, deployment credentials, or admin UI
-are shipped in this repository.
+```text
+Client -> Cloudflare Worker -> regional HTTPS tunnel -> Rust edge -> app upstream
+               |                                           |
+               +-------- routing snapshot <- Go controller <- node heartbeats
+```
 
-## Try it
+| Component | What it does |
+| --- | --- |
+| [Cloudflare Worker](cloudflare/) | Reads routing snapshots, picks from eligible tunnel hosts, and can try another region for eligible bodyless reads. |
+| [Go controller](control/) | Authenticates registered nodes, receives heartbeats, and serves routing snapshots with a separate Worker credential. |
+| [Rust regional edge](edge/) | Proxies HTTP, SSE, and WebSocket traffic to a configured upstream. Reports health and applies connection and stream limits. |
 
-Follow the [local quickstart](docs/quickstart.md) to run the controller and
-one Rust edge against a local demo service. No Cloudflare account is needed for
-that demo. The [deployment guide](docs/security-rollout.md) documents Worker
-bindings and staged setup.
+The Worker only fails over bodyless `GET`, `HEAD`, and `OPTIONS` requests.
+It does not retry writes or migrate an established stream between regions.
+Your application still owns database replication, session placement, and
+idempotency. Nakhoda uses Cloudflare for ingress; it is not a replacement for
+Cloudflare, a managed CDN, or a region provisioner.
 
-## Contribute
+## Run a local demo
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Use Issues for specific changes and
-Discussions for questions and design ideas. Report suspected vulnerabilities
-privately as described in [SECURITY.md](SECURITY.md).
+Clone this repository and follow the [local quickstart](docs/quickstart.md).
+You'll run a demo upstream, the Go controller, and a single Rust edge on
+loopback. The final request to `http://127.0.0.1:8443/` should return
+`Hello from the Nakhoda demo`. No Cloudflare account or AWS instance is needed.
 
-Released under the [MIT License](LICENSE).
+## Documentation
+
+- [Architecture and limits](docs/architecture.md): request flow, trust
+  boundaries, retries, and what a single controller cannot guarantee.
+- [Local quickstart](docs/quickstart.md): run the three local processes and
+  verify the result.
+- [Secure staging setup](docs/security-rollout.md): configure the controller,
+  edge nodes, tunnels, and Worker using separate credentials.
+- [Operator checklist](docs/operations.md): stage a rollout, diagnose common
+  failures, and plan rollback without guessing at production behavior.
+
+## Contributing and security
+
+Use the [contribution guide](CONTRIBUTING.md), open an
+[issue](https://github.com/nuratix/nakhoda-opensourcs/issues), or start a
+[discussion](https://github.com/nuratix/nakhoda-opensourcs/discussions).
+Follow [SECURITY.md](SECURITY.md) to report security issues privately. Do not
+post production credentials, logs containing user data, or internal URLs.
+
+## License and credit
+
+Copyright 2026 Nuratix. Nakhoda is licensed under
+[Apache License 2.0](LICENSE). You may use it commercially, modify it, and
+self-host it without paying Nuratix or asking permission. If you redistribute
+it, follow the license's requirements for copies of the license, notices, and
+marking changed files. See [NOTICE](NOTICE).
+
+If you ship an app that uses this project, we'd appreciate **Nakhoda by
+Nuratix** in Settings, About, Credits, or your licenses page. In-app placement
+is a request, not an additional license condition. The license does not grant
+rights to use the project name or marks to imply endorsement.

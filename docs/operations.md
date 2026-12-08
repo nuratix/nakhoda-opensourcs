@@ -1,0 +1,39 @@
+# Operator checklist
+
+Use a separate staging deployment, synthetic data, and test credentials.
+See [secure staging setup](security-rollout.md) for bindings and
+[architecture and limits](architecture.md) for retry and state behavior.
+
+## Before accepting traffic
+
+- Record the Git commit, toolchain versions, and checksums for the controller
+  and edge binaries. Store a known-good build and the matching configuration
+  separately.
+- Verify each region independently. A healthy controller is not proof that
+  every configured edge can reach its application upstream.
+- Test a normal read, a single write against a disposable fixture, an SSE
+  response, and a WebSocket session using a supported subprotocol.
+- In staging, take one region out of service. Confirm a safe read can use
+  another healthy region, writes are not replayed, and clients can reconnect
+  after a dropped stream. Restore the region and check recovery.
+- Restart the staging controller and document what state survives and how
+  long regions take to become available again.
+- Alert on external unavailability, sustained 5xx errors, and a lack of
+  healthy regions. Make sure someone receives a test alert.
+
+## When something breaks
+
+| Symptom | Check first |
+| --- | --- |
+| Local demo does not return the sample page | Check that the Python upstream is on port 8081, that the edge uses that upstream URL, and that the edge readiness endpoint is healthy. |
+| Worker cannot route to a region | Check the active tunnel, exact hostname in the Worker allowlist, edge readiness, and credential pairing. Share only sanitized logs. |
+| Connections drop after a region change | Reconnect using the application client and verify the selected region, upstream stream behavior, and subprotocol support. |
+| Control-plane restart leaves no usable region | Verify the registered edges are running and successfully sending fresh heartbeats. Do not assume a previous snapshot is still valid. |
+
+## Rollback
+
+Keep a known-good version of all three components and their matching
+configuration. If a staged release changes node identity or heartbeat format,
+keep versions compatible during cutover or roll them back together. Confirm
+regional readiness and an external request after restoring traffic, and
+record which build is live.

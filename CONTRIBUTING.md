@@ -1,7 +1,8 @@
 # Contributing to Nakhoda
 
-Bug fixes, tests, docs, and routing improvements are welcome. Once the repo is
-public, you don't need permission to fork it or open a pull request.
+Bug fixes, tests, docs, and routing improvements are welcome. You don't need
+permission to fork it or open a pull request. By submitting a contribution,
+you agree to license it under the project's [Apache License 2.0](LICENSE).
 
 - Pick a [good first issue](https://github.com/nuratix/nakhoda-opensourcs/labels/good%20first%20issue) or a [help wanted issue](https://github.com/nuratix/nakhoda-opensourcs/labels/help%20wanted).
 - Start a [Discussion](https://github.com/nuratix/nakhoda-opensourcs/discussions)
