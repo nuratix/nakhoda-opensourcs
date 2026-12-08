@@ -6,6 +6,8 @@ See [secure staging setup](security-rollout.md) for bindings and
 
 ## Before accepting traffic
 
+![Failover diagram: eligible reads can try another healthy region; writes are not retried by the Worker.](images/read-failover.svg)
+
 - Record the Git commit, toolchain versions, and checksums for the controller
   and edge binaries. Store a known-good build and the matching configuration
   separately.

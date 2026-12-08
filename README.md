@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/branding/nakhoda-cargo-logo.svg" alt="Nakhoda cargo ship logo" width="330">
+</p>
+
 # Nakhoda
 
 **A self-hosted, health-aware regional reverse proxy by Nuratix.**
@@ -14,11 +18,7 @@ deployment and rollback.
 
 ## How it works
 
-```text
-Client -> Cloudflare Worker -> regional HTTPS tunnel -> Rust edge -> app upstream
-               |                                           |
-               +-------- routing snapshot <- Go controller <- node heartbeats
-```
+![Routing diagram: a Cloudflare Worker routes to eligible regions while the Go controller supplies routing snapshots.](docs/images/routing-overview.svg)
 
 | Component | What it does |
 | --- | --- |

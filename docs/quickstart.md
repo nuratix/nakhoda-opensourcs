@@ -1,5 +1,7 @@
 # Local quickstart
 
+![Local demo diagram: the client calls a Rust edge, which forwards to the Python demo server and reports health to the Go controller.](images/local-demo.svg)
+
 Use the Go and Rust versions pinned in the security workflow, plus Python 3
 and curl. Run the following from this repository. The development defaults
 are only for loopback; never use them on an Internet-facing listener.

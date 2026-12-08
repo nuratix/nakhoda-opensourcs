@@ -2,6 +2,8 @@
 
 ## Request flow
 
+![Routing diagram: a Cloudflare Worker routes to eligible regions while the Go controller supplies routing snapshots.](images/routing-overview.svg)
+
 1. The Cloudflare Worker reads a routing snapshot from the Go controller. The
    snapshot provides region, health, and load information for registered edges.
 2. The Worker checks the destination against its exact tunnel-host allowlist
@@ -23,6 +25,8 @@
   A successful local demo does not verify tunnel or public ingress rules.
 
 ## What happens when a region fails?
+
+![Failover diagram: eligible reads can try another healthy region; writes are not retried by the Worker.](images/read-failover.svg)
 
 Only bodyless GET, HEAD, and OPTIONS can be tried in another region by the
 Worker. Keep those application endpoints read-only. A write is sent once by
