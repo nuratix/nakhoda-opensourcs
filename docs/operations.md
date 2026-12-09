@@ -11,13 +11,14 @@ and print the canonical documentation link. The edge also reports its build's
 package version. These links are plain text; branding does not make web requests
 or add telemetry.
 
-- An interactive terminal gets a compact mark by default. Set
-  `NAKHODA_BANNER=full` to show the original ship artwork in a wide terminal,
-  or `NAKHODA_BANNER=off` to hide the decorative mark.
-- Redirected output and service logs retain just the normal startup log line,
-  even when the full banner is requested.
-- From `edge/`, run `cargo run --locked -- --banner` to print the artwork and
-  resource links without binding a port or starting the edge.
+- Startup logs are plain text by default. In a terminal with iTerm2 inline
+  image support, set `NAKHODA_BANNER=image` to display the blue ship logo at
+  edge startup. The inline image is a PNG rendered from the project's SVG.
+- Run `cargo run --locked -- --banner-image` from `edge/` to preview the logo
+  without starting a service, or use `--banner` for text and links only.
+- Redirected output never includes image control codes. If the terminal
+  doesn't support inline images, open the [original SVG](https://www.nuratix.com/projects/nakhoda-logo.svg)
+  in a browser.
 
 Start with the [online docs](https://www.nuratix.com/nakhoda/docs/) or
 [operator support](https://www.nuratix.com/support/). Report bugs through
