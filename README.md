@@ -45,9 +45,9 @@ loopback. The final request to `http://127.0.0.1:8443/` should return
 
 [Project site](https://www.nuratix.com/nakhoda/) · [Online docs](https://www.nuratix.com/nakhoda/docs/) · [Support](https://www.nuratix.com/support/)
 
-Startup logs identify Nakhoda by Nuratix. To preview the ship logo without
-starting a service, run `cargo run --locked -- --banner-image` from `edge/`
-in a terminal with inline image support, or open the [original SVG](https://www.nuratix.com/projects/nakhoda-logo.svg).
+The edge shows a compact blue ship in interactive terminals such as Termux.
+To preview it without starting a service, run
+`cargo run --locked -j 1 -- --banner` from `edge/`.
 See the [startup output guide](docs/operations.md#startup-output).
 
 - [Architecture and limits](docs/architecture.md): request flow, trust

@@ -11,7 +11,6 @@ use hyper_util::rt::{TokioExecutor, TokioIo, TokioTimer};
 use hyper_util::server::conn::auto::Builder;
 use proxy::{handle_request, EdgeState};
 use security::SecurityEngine;
-use std::io::IsTerminal;
 use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::Duration;
@@ -23,14 +22,14 @@ use tracing::{error, info};
 #[tokio::main]
 async fn main() {
     let mut args = std::env::args_os().skip(1);
-    let banner_image = match args.next().as_deref().and_then(std::ffi::OsStr::to_str) {
-        Some("--banner") => Some(false),
-        Some("--banner-image") => Some(true),
+    let banner_mode = match args.next().as_deref().and_then(std::ffi::OsStr::to_str) {
+        Some("--banner" | "--banner-ansi") => Some(banner::Mode::Ansi),
+        Some("--banner-text") => Some(banner::Mode::Text),
+        Some("--banner-image") => Some(banner::Mode::Image),
         _ => None,
     };
-    if let Some(image) = banner_image.filter(|_| args.next().is_none()) {
-        let stdout = std::io::stdout();
-        if let Err(err) = banner::preview(image, stdout.is_terminal(), &mut stdout.lock()) {
+    if let Some(mode) = banner_mode.filter(|_| args.next().is_none()) {
+        if let Err(err) = banner::preview(mode) {
             if err.kind() != std::io::ErrorKind::BrokenPipe {
                 eprintln!("Nakhoda Edge: could not write banner: {err}");
                 std::process::exit(1);
@@ -71,7 +70,7 @@ async fn main() {
         .parse()
         .expect("valid NAKHODA_LISTEN_ADDR");
     let listener = TcpListener::bind(addr).await.expect("bind listener");
-    banner::show_startup_image();
+    banner::show_startup_art();
     info!(
         product = banner::PRODUCT,
         version = env!("CARGO_PKG_VERSION"),
