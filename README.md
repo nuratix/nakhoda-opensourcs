@@ -43,6 +43,12 @@ loopback. The final request to `http://127.0.0.1:8443/` should return
 
 ## Documentation
 
+[Project site](https://www.nuratix.com/nakhoda/) · [Online docs](https://www.nuratix.com/nakhoda/docs/) · [Support](https://www.nuratix.com/support/)
+
+The edge shows a compact Nakhoda mark in interactive terminals. Preview the
+full ship artwork without starting a service: from `edge/`, run
+`cargo run --locked -- --banner`. See the [startup output guide](docs/operations.md#startup-output).
+
 - [Architecture and limits](docs/architecture.md): request flow, trust
   boundaries, retries, and what a single controller cannot guarantee.
 - [Local quickstart](docs/quickstart.md): run the three local processes and

@@ -1,3 +1,4 @@
+mod banner;
 mod config;
 mod proxy;
 mod security;
@@ -20,6 +21,16 @@ use tracing::{error, info};
 
 #[tokio::main]
 async fn main() {
+    let mut args = std::env::args_os().skip(1);
+    if args.next().as_deref() == Some(std::ffi::OsStr::new("--banner")) && args.next().is_none() {
+        if let Err(err) = banner::write_full(&mut std::io::stdout().lock()) {
+            if err.kind() != std::io::ErrorKind::BrokenPipe {
+                eprintln!("Nakhoda Edge: could not write banner: {err}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
@@ -53,7 +64,11 @@ async fn main() {
         .parse()
         .expect("valid NAKHODA_LISTEN_ADDR");
     let listener = TcpListener::bind(addr).await.expect("bind listener");
+    banner::show_startup();
     info!(
+        product = banner::PRODUCT,
+        version = env!("CARGO_PKG_VERSION"),
+        docs = banner::DOCS,
         node_id = %cfg.node_id,
         region = %cfg.region,
         env = %cfg.env,

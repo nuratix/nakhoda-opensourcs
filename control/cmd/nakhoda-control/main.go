@@ -38,7 +38,7 @@ func main() {
 	}
 
 	go func() {
-		log.Printf("nakhoda-control listening on %s (region=%s env=%s)", cfg.ListenAddr, cfg.Region, cfg.Env)
+		log.Printf("nakhoda-control | Nakhoda Controller by Nuratix | listening on %s (region=%q env=%q) | docs: https://www.nuratix.com/nakhoda/docs/", cfg.ListenAddr, cfg.Region, cfg.Env)
 		if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Fatalf("listen error: %v", err)
 		}

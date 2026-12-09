@@ -4,6 +4,27 @@ Use a separate staging deployment, synthetic data, and test credentials.
 See [secure staging setup](security-rollout.md) for bindings and
 [architecture and limits](architecture.md) for retry and state behavior.
 
+## Startup output
+
+The controller and edge identify themselves as Nakhoda by Nuratix at startup
+and print the canonical documentation link. The edge also reports its build's
+package version. These links are plain text; branding does not make web requests
+or add telemetry.
+
+- An interactive terminal gets a compact mark by default. Set
+  `NAKHODA_BANNER=full` to show the original ship artwork in a wide terminal,
+  or `NAKHODA_BANNER=off` to hide the decorative mark.
+- Redirected output and service logs retain just the normal startup log line,
+  even when the full banner is requested.
+- From `edge/`, run `cargo run --locked -- --banner` to print the artwork and
+  resource links without binding a port or starting the edge.
+
+Start with the [online docs](https://www.nuratix.com/nakhoda/docs/) or
+[operator support](https://www.nuratix.com/support/). Report bugs through
+[GitHub Issues](https://github.com/nuratix/nakhoda-opensourcs/issues).
+For security reports, follow [SECURITY.md](../SECURITY.md) rather than filing a
+public issue.
+
 ## Before accepting traffic
 
 ![Failover diagram: eligible reads can try another healthy region; writes are not retried by the Worker.](images/read-failover.svg)
