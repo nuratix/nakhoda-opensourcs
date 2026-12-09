@@ -4,6 +4,8 @@
 
 # Nakhoda
 
+[Project website](https://www.nuratix.com/nakhoda/)
+
 **A self-hosted, health-aware regional reverse proxy by Nuratix.**
 
 Nakhoda gives an application one public entry point and a pool of regional
