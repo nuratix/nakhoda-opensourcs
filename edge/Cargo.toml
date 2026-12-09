@@ -10,7 +10,7 @@ base64 = "0.22"
 bytes = "1.7"
 futures-util = "0.3"
 hex = "0.4"
-hmac = "0.12"
+hmac = "0.13"
 http-body-util = "0.1"
 hyper = { version = "1.5", features = ["full"] }
 hyper-util = { version = "0.1", features = ["full"] }
