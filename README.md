@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/d041b250-12ec-47da-b941-e0b9f969af7f
-
 <p align="center">
   <img src="assets/branding/nakhoda-cargo-logo.svg" alt="Nakhoda cargo ship logo" width="330">
 </p>
@@ -9,11 +5,7 @@ https://github.com/user-attachments/assets/d041b250-12ec-47da-b941-e0b9f969af7f
 # Nakhoda
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache_2.0-2e7d32?style=for-the-badge"></a>
-  <a href="control/"><img alt="Controller: Go" src="https://img.shields.io/badge/controller-Go-007d9c?logo=go&amp;logoColor=white&amp;style=for-the-badge"></a>
-  <a href="edge/"><img alt="Edge: Rust" src="https://img.shields.io/badge/edge-Rust-b44b19?logo=rust&amp;logoColor=white&amp;style=for-the-badge"></a>
-  <a href="cloudflare/"><img alt="Routing: Cloudflare Workers" src="https://img.shields.io/badge/routing-Cloudflare_Workers-a94c08?logo=cloudflare&amp;logoColor=white&amp;style=for-the-badge"></a>
-  <a href="https://github.com/nuratix/nakhoda-opensourcs/releases"><img alt="Release: Technical preview" src="https://img.shields.io/badge/release-Technical_preview-245bbb?style=for-the-badge"></a>
+  <img src="assets/branding/project-badges.svg" alt="Apache 2.0 license · Go controller · Rust edge · Cloudflare Workers routing · Technical preview" width="362" height="198">
 </p>
 
 [Project website](https://www.nuratix.com/nakhoda/)
@@ -30,6 +22,17 @@ not a production-readiness claim or a guarantee of multi-region failover.
 Treat critical traffic as out of scope until you validate your own staging
 deployment and rollback.
 
+## Run a local demo
+
+https://github.com/user-attachments/assets/d041b250-12ec-47da-b941-e0b9f969af7f
+
+Junaid’s terminal walkthrough covers prerequisites, building the Go controller and Rust edge, and verifying a real HTTP 200 from the local proxy. It tests one local edge, not multi-region failover.
+
+Clone this repository and follow the [local quickstart](docs/quickstart.md).
+You'll run a demo upstream, the Go controller, and a single Rust edge on
+loopback. The final request to `http://127.0.0.1:8443/` should return
+`Hello from the Nakhoda demo`. No Cloudflare account or AWS instance is needed.
+
 ## How it works
 
 ![Routing diagram: a Cloudflare Worker routes to eligible regions while the Go controller supplies routing snapshots.](docs/images/routing-overview.svg)
@@ -45,17 +48,6 @@ It does not retry writes or migrate an established stream between regions.
 Your application still owns database replication, session placement, and
 idempotency. Nakhoda uses Cloudflare for ingress; it is not a replacement for
 Cloudflare, a managed CDN, or a region provisioner.
-
-## Run a local demo
-
-[**Watch the 84-second tutorial**](https://www.nuratix.com/nakhoda/#local-quickstart) · [Open the MP4 on GitHub](docs/nakhoda-local-quickstart.mp4)
-
-Junaid’s terminal walkthrough covers prerequisites, building the Go controller and Rust edge, and verifying a real HTTP 200 from the local proxy. It tests one local edge, not multi-region failover.
-
-Clone this repository and follow the [local quickstart](docs/quickstart.md).
-You'll run a demo upstream, the Go controller, and a single Rust edge on
-loopback. The final request to `http://127.0.0.1:8443/` should return
-`Hello from the Nakhoda demo`. No Cloudflare account or AWS instance is needed.
 
 ## Documentation
 
