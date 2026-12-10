@@ -4,6 +4,14 @@
 
 # Nakhoda
 
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache_2.0-2e7d32?style=for-the-badge"></a>
+  <a href="control/"><img alt="Controller: Go" src="https://img.shields.io/badge/controller-Go-007d9c?logo=go&amp;logoColor=white&amp;style=for-the-badge"></a>
+  <a href="edge/"><img alt="Edge: Rust" src="https://img.shields.io/badge/edge-Rust-b44b19?logo=rust&amp;logoColor=white&amp;style=for-the-badge"></a>
+  <a href="cloudflare/"><img alt="Routing: Cloudflare Workers" src="https://img.shields.io/badge/routing-Cloudflare_Workers-a94c08?logo=cloudflare&amp;logoColor=white&amp;style=for-the-badge"></a>
+  <a href="https://github.com/nuratix/nakhoda-opensourcs/releases"><img alt="Release: Technical preview" src="https://img.shields.io/badge/release-Technical_preview-245bbb?style=for-the-badge"></a>
+</p>
+
 [Project website](https://www.nuratix.com/nakhoda/)
 
 **A self-hosted, health-aware regional reverse proxy by Nuratix.**
@@ -35,6 +43,10 @@ idempotency. Nakhoda uses Cloudflare for ingress; it is not a replacement for
 Cloudflare, a managed CDN, or a region provisioner.
 
 ## Run a local demo
+
+[**Watch the 84-second tutorial**](https://www.nuratix.com/nakhoda/#local-quickstart) · [Open the MP4 on GitHub](docs/nakhoda-local-quickstart.mp4)
+
+Junaid’s terminal walkthrough covers prerequisites, building the Go controller and Rust edge, and verifying a real HTTP 200 from the local proxy. It tests one local edge, not multi-region failover.
 
 Clone this repository and follow the [local quickstart](docs/quickstart.md).
 You'll run a demo upstream, the Go controller, and a single Rust edge on
